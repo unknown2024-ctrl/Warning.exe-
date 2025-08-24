@@ -1,0 +1,23 @@
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string marker = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RunOnceApp.flag");
+
+        if (File.Exists(marker))
+        {
+            Console.WriteLine("This program can only be run once.");
+            System.Threading.Thread.Sleep(2000);
+            return;
+        }
+
+        Console.Title = "Warning";
+        Console.WriteLine("Don't download stuff from the internet.");
+        System.Threading.Thread.Sleep(3000);
+
+        File.WriteAllText(marker, "Program already executed.");
+    }
+}
